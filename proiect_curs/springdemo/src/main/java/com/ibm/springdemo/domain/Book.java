@@ -1,58 +1,37 @@
 package com.ibm.springdemo.domain;
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+import java.util.Set;
+
+@Entity
+@Table(name = "BOOK")
+@Builder
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Book {
-    private Long id;
-    private Long isbn;
-    private String name;
-    private String authorName;
-    private String publisher;
 
-    public Book() {}
-    public Book(Long id, Long isbn, String name, String authorName, String publisher) {
-        this.id = id;
-        this.isbn = isbn;
-        this.name = name;
-        this.authorName = authorName;
-        this.publisher = publisher;
-    }
+    @Id
+    @Column(name = "BOOK_ID")
+    private String id;
 
-    public Long getId() {
-        return id;
-    }
+    @Column(name = "ISBN", nullable = false, unique = true)
+    private String isbn;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    @Column(name = "BOOK_TITLE")
+    private String title;
 
-    public Long getIsbn() {
-        return isbn;
-    }
+    @ManyToMany
+    @JoinTable(name = "BOOKS_AUTHORS", joinColumns = @JoinColumn(name = "BOOK_ID"), inverseJoinColumns = @JoinColumn(name = "AUTHOR_ID"))
+    private Set<Author> authors;
 
-    public void setIsbn(Long isbn) {
-        this.isbn = isbn;
-    }
+    @ManyToOne
+    @JoinColumn(name = "PUBLISHER_ID")
+    private Publisher publisher;
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getAuthorName() {
-        return authorName;
-    }
-
-    public void setAuthorName(String authorName) {
-        this.authorName = authorName;
-    }
-
-    public String getPublisher() {
-        return publisher;
-    }
-
-    public void setPublisher(String publisher) {
-        this.publisher = publisher;
-    }
 }
