@@ -3,6 +3,7 @@ package com.ibm.springdemo.domain;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.util.Set;
@@ -10,6 +11,7 @@ import java.util.Set;
 @Entity
 @Table(name = "AUTHOR")
 @Builder
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
 public class Author {

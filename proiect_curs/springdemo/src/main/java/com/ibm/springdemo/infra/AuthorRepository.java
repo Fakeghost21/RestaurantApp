@@ -12,8 +12,7 @@ public class AuthorRepository {
     @Autowired
     private AuthorSdj authorSdj;
 
-    public Optional<Author> findById(String id) {
-        return authorSdj.findById(id);
-
+    public Optional<Author> findById(String authorId) {
+        return authorSdj.findById(authorId);
     }
 }

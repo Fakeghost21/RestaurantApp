@@ -1,41 +1,57 @@
 package com.ibm.springdemo.exposition;
 
-import com.ibm.springdemo.domain.Author;
 import com.ibm.springdemo.domain.Book;
-import com.ibm.springdemo.domain.Publisher;
 import com.ibm.springdemo.dto.BookDto;
 import com.ibm.springdemo.service.ConsultAuthorService;
 import com.ibm.springdemo.service.ConsultPublisherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.util.CollectionUtils;
 
-import java.util.HashSet;
-import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-@Service //@Component
+@Service
 public class BookMapperService {
 
     @Autowired
-    private ConsultAuthorService consultAuthorService;
+    private ConsultAuthorService authorService;
     @Autowired
-    private ConsultPublisherService consultPublisherService;
+    private ConsultPublisherService publisherService;
 
-    public Book mapToDomain(BookDto dto) {
-        Publisher publisher = consultPublisherService.consult(dto.publisherId);
-        Set<Author> authorSet = CollectionUtils.isEmpty(dto.authorIds) ? new HashSet<>() :
-                dto.authorIds.stream()
-                        .map(id -> consultAuthorService.consult(id))
-                        .collect(Collectors.toSet());
+    public Book mapToDomainForCreate(BookDto dto) {
+
+        Book book = mapToDomain(dto);
+        book.setId(UUID.randomUUID().toString());
+        return book;
+
+    }
+
+    public Book mapToDomainForUpdate(BookDto dto, String bookId) {
+
+        Book book = mapToDomain(dto);
+        book.setId(bookId);
+        return book;
+
+    }
+
+    private Book mapToDomain(BookDto dto) {
+
         return Book.builder()
-                .id(UUID.randomUUID().toString())
                 .isbn(dto.isbn)
                 .title(dto.title)
-                .authors(authorSet)
-                .publisher(publisher)
+                .authors(dto.authorIds.stream().map(author -> authorService.consult(author)).collect(Collectors.toSet()))
+                .publisher(publisherService.consult(dto.publisherId))
                 .build();
 
+    }
+
+    public BookDto mapFromDomain(Book book) {
+        return BookDto.builder()
+                .id(book.getId())
+                .authorIds(book.getAuthors().stream().map(author -> author.getFirstName() + " " + author.getLastName()).collect(Collectors.toList()))
+                .isbn(book.getIsbn())
+                .publisherId(book.getPublisher().getName())
+                .title(book.getTitle())
+                .build();
     }
 }

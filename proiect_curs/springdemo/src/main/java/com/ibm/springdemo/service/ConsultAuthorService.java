@@ -6,19 +6,15 @@ import com.ibm.springdemo.infra.AuthorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import static java.util.Objects.isNull;
-
 @Service
 public class ConsultAuthorService {
 
+
     @Autowired
-    private AuthorRepository authorRepository;
+    private AuthorRepository repo;
 
-    public Author consult(String id) {
-        if(isNull(id)){
-            throw new UnknownObjectException();
-        }
+    public Author consult(String authorId) {
 
-        return authorRepository.findById(id).orElseThrow(UnknownObjectException::new);
+        return repo.findById(authorId).orElseThrow(UnknownObjectException::new);
     }
 }

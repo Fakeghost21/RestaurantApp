@@ -1,4 +1,4 @@
-package com.ibm.springdemo;
+package com.ibm.springdemo.;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
