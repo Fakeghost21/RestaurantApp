@@ -26,8 +26,8 @@ public class Author {
     @Column(name = "LAST_NAME")
     private String lastName;
 
-//    @ManyToMany
-//    @JoinTable(name = "BOOKS_AUTHORS", joinColumns = @JoinColumn(name = "AUTHOR_ID"), inverseJoinColumns = @JoinColumn(name = "BOOK_ID"))
-//    private Set<Book> books;
+    @ManyToMany
+    @JoinTable(name = "BOOKS_AUTHORS", joinColumns = @JoinColumn(name = "AUTHOR_ID"), inverseJoinColumns = @JoinColumn(name = "BOOK_ID"))
+    private Set<Book> books;
 
 }
