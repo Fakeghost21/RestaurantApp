@@ -27,6 +27,7 @@ public class BookController {
     @Autowired
     private DeleteBookService deleteBookService;
 
+
     @GetMapping("/ping")
     public String ping() {
         return "Hello world!";
@@ -67,5 +68,7 @@ public class BookController {
         deleteBookService.deleteBookById(bookId);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
+
+
 
 }
