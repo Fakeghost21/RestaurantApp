@@ -9,15 +9,15 @@ import lombok.NoArgsConstructor;
 import java.util.Set;
 
 @Entity
-@Table(name = "AUTHOR")
+@Table(name = "USER")
 @Builder
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Author {
+public class User {
 
     @Id
-    @Column(name = "AUTHOR_ID")
+    @Column(name = "USER_ID")
     private String id;
 
     @Column(name = "FIRST_NAME")
@@ -26,8 +26,14 @@ public class Author {
     @Column(name = "LAST_NAME")
     private String lastName;
 
-    @ManyToMany
-    @JoinTable(name = "BOOKS_AUTHORS", joinColumns = @JoinColumn(name = "AUTHOR_ID"), inverseJoinColumns = @JoinColumn(name = "BOOK_ID"))
-    private Set<Book> books;
+    @Column(name = "PHONE_NUMBER")
+    private String phone_number;
+
+    @Column(name = "EMAIL")
+    private String email;
+
+    @OneToMany
+    @JoinTable(name = "ORDERS", joinColumns = @JoinColumn(name = "USER_ID"), inverseJoinColumns = @JoinColumn(name = "ORDER_ID"))
+    private Set<Order> orders;
 
 }

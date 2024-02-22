@@ -1,17 +1,17 @@
 package com.ibm.springdemo.service;
 
-import com.ibm.springdemo.domain.Publisher;
 import com.ibm.springdemo.domain.UnknownObjectException;
-import com.ibm.springdemo.infra.PublisherRepository;
+import com.ibm.springdemo.domain.User;
+import com.ibm.springdemo.infra.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
-public class ConsultPublisherService {
+public class ConsultUserService {
 
     @Autowired
-    private PublisherRepository repo;
-    public Publisher consult(String publisherId) {
+    private UserRepository repo;
+    public User consult(String publisherId) {
 
         return repo.findById(publisherId).orElseThrow(UnknownObjectException::new);
     }

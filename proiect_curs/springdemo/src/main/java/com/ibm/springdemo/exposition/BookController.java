@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 @RequestMapping("/api/book")
 public class BookController {
     @Autowired
-    private CreateBookService createBookService;
+    private CreateOrderService createBookService;
     @Autowired
     private ConsultAllBooks consultAllBooks;
     @Autowired
@@ -23,9 +23,9 @@ public class BookController {
     @Autowired
     private BookMapperService mapperService;
     @Autowired
-    private UpdateBookService updateBookService;
+    private UpdateOrderService updateBookService;
     @Autowired
-    private DeleteBookService deleteBookService;
+    private DeleteOrderService deleteBookService;
 
     @GetMapping("/ping")
     public String ping() {

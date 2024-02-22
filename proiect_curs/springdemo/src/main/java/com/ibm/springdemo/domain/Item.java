@@ -9,18 +9,29 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Entity
-@Table(name = "PUBLISHER")
+@Table(name = "MENU_ITEM")
 @Builder
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Publisher {
+public class Item {
 
     @Id
-    @Column(name = "PUBLISHER_ID")
+    @Column(name = "ITEM_ID")
     private String id;
 
-    @Column(name = "PUBLISHER_NAME")
+    @Column(name = "ITEM_NAME")
     private String name;
+
+    @Column(name = "ITEM_DESCRIPTION")
+    private String description;
+
+    @Column(name = "ITEM_PRICE")
+    private Double price;
+
+    @Column(name = "INGREDIENTS")
+    private List<Ingredient> ingredients;
 }

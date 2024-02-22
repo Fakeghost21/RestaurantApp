@@ -1,0 +1,15 @@
+package com.ibm.springdemo.dto;
+
+import lombok.Builder;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Builder
+public class OrderDto {
+    public String id;
+    public LocalDateTime time;
+    public String status;
+    public List<String> itemsID;
+    public String userId;
+}
