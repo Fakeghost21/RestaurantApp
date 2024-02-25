@@ -6,8 +6,6 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-import java.util.Set;
-
 @Entity
 @Table(name = "USER")
 @Builder
@@ -31,9 +29,5 @@ public class User {
 
     @Column(name = "EMAIL")
     private String email;
-
-    @OneToMany
-    @JoinTable(name = "ORDERS", joinColumns = @JoinColumn(name = "USER_ID"), inverseJoinColumns = @JoinColumn(name = "ORDER_ID"))
-    private Set<Order> orders;
 
 }

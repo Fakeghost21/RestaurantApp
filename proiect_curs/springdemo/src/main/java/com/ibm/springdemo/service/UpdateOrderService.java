@@ -17,8 +17,6 @@ public class UpdateOrderService {
         persistedOrder.setTime(newOrderData.getTime());
         persistedOrder.setUser(newOrderData.getUser());
         persistedOrder.setStatus(newOrderData.getStatus());
-        persistedOrder.getItemsID().clear();
-        persistedOrder.setItemsID(newOrderData.getItemsID());
         orderRepository.createOrUpdateOrder(persistedOrder);
     }
 }

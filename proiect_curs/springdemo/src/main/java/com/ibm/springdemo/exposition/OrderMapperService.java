@@ -1,5 +1,6 @@
 package com.ibm.springdemo.exposition;
 
+import com.ibm.springdemo.domain.Item;
 import com.ibm.springdemo.domain.Order;
 import com.ibm.springdemo.dto.OrderDto;
 import com.ibm.springdemo.service.ConsultItemService;
@@ -8,6 +9,7 @@ import com.ibm.springdemo.service.ConsultUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -45,7 +47,6 @@ public class OrderMapperService {
                 .time(dto.time)
                 .status(dto.status)
                 .user(userService.consult(dto.userId))
-                .itemsID(dto.itemsID.stream().map(item -> itemService.consult(item).getId()).collect(Collectors.toList()))
                 .build();
 
     }
@@ -56,7 +57,6 @@ public class OrderMapperService {
                 .time(order.getTime())
                 .status(order.getStatus())
                 .userId(order.getUser().getId())
-                .itemsID(order.getItemsID())
                 .build();
     }
 }

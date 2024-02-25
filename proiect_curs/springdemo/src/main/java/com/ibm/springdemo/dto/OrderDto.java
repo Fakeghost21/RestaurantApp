@@ -1,5 +1,6 @@
 package com.ibm.springdemo.dto;
 
+import com.ibm.springdemo.domain.Item;
 import lombok.Builder;
 
 import java.time.LocalDateTime;
