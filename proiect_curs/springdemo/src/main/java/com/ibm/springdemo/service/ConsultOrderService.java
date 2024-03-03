@@ -6,6 +6,8 @@ import com.ibm.springdemo.infra.OrderRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ConsultOrderService {
 
@@ -16,5 +18,10 @@ public class ConsultOrderService {
     public Order consult(String orderId) {
 
         return repo.findById(orderId).orElseThrow(UnknownObjectException::new);
+    }
+
+    public List<Order> consultAll() {
+
+        return repo.findAll();
     }
 }
