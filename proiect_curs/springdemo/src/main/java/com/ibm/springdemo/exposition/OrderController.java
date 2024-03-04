@@ -20,19 +20,17 @@ public class OrderController {
     @Autowired
     private OrderMapperService orderMapperService;
 
-    @GetMapping("/{userId}")
-    public ResponseEntity<List<OrderDto>> getAllOrders(@PathVariable("userId") String userId) {
-        System.out.println(userId + " - called user \n\n\n\n\n");
-        List<Orders> orders = consultOrderService.consultAll(userId);
+    @GetMapping("/all")
+    public ResponseEntity<List<OrderDto>> getAllOrders() {
+        List<Orders> orders = consultOrderService.consultAll();
         List<OrderDto> dtos = orders.stream().map(order -> orderMapperService.mapFromDomain(order)).toList();
         return ResponseEntity.ok(dtos);
     }
 
-//    @GetMapping("/price")
-//    public ResponseEntity<Double> getOrderPrice(@RequestBody String body) {
-//
-//        //double totalPrice = consultOrderService.calculateOrderPrice(menuItems);
-//        //return new ResponseEntity<>(totalPrice, HttpStatus.OK);
-//    }
+    @GetMapping("/price")
+    public ResponseEntity<Double> getOrderPrice(@RequestParam String orderId) {
+        double totalPrice = consultOrderService.calculateOrderPrice(orderId);
+        return new ResponseEntity<>(totalPrice, HttpStatus.OK);
+    }
 
 }

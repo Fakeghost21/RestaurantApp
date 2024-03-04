@@ -1,5 +1,6 @@
 package com.ibm.springdemo.service;
 
+import com.ibm.springdemo.domain.Item;
 import com.ibm.springdemo.domain.Orders;
 import com.ibm.springdemo.domain.UnknownObjectException;
 import com.ibm.springdemo.infra.ItemRepository;
@@ -27,22 +28,21 @@ public class ConsultOrderService {
         return orderRepository.findById(orderId).orElseThrow(UnknownObjectException::new);
     }
 
-    public List<Orders> consultAll(String userId) {
-        if(userRepository.findById(userId).isEmpty())
-            return List.of();
-        return orderRepository.findByUser(userRepository.findById(userId).get());
+    public List<Orders> consultAll() {
+        return orderRepository.findAll();
     }
 
+    public double calculateOrderPrice(String orderId) {
+        if(orderRepository.findById(orderId).isEmpty())
+            return 0;
 
-
-//    public double calculateOrderPrice(List<String> menuItems) {
-//        double totalPrice = 0.0;
-//        for (String menuItemId : menuItems) {
-//            Item item = itemRepository.findById(menuItemId).orElse(null);
-//            if (item != null) {
-//                totalPrice += item.getItemPrice();
-//            }
-//        }
-//        return totalPrice;
-//    }
+        Orders orders = orderRepository.findById(orderId).get();
+        double totalPrice = 0.0;
+        for (Item item : orders.getItemsID()) {
+            if (item != null) {
+                totalPrice += item.getPrice();
+            }
+        }
+        return totalPrice;
+    }
 }

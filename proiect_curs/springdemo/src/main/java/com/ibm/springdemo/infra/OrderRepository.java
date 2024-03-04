@@ -19,8 +19,8 @@ public class OrderRepository {
     }
 
 
-    public List<Orders> findByUser(Users users){
-        return orderSdj.findByUsers(users);
+    public List<Orders> findAll(){
+        return orderSdj.findAll();
     }
 
     public void createOrUpdateOrder(Orders order)

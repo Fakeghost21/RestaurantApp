@@ -26,7 +26,7 @@ public class Orders {
     private String status;
 
     @ManyToMany
-    @JoinTable(name = "ORDER_ITEMS", joinColumns = @JoinColumn(name = "ORDER_ID"), inverseJoinColumns = @JoinColumn(name = "ITEM_ID"))
+    @JoinTable(name = "ORDER_ITEM", joinColumns = @JoinColumn(name = "ORDER_ID"), inverseJoinColumns = @JoinColumn(name = "ITEM_ID"))
     private List<Item> itemsID;
 
     @ManyToOne
