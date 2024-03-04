@@ -35,5 +35,5 @@ public class Item {
 
     @ManyToMany
     @JoinTable(name = "ORDER_ITEMS", joinColumns = @JoinColumn(name = "ITEM_ID"), inverseJoinColumns = @JoinColumn(name = "ORDER_ID"))
-    private List<Order> order;
+    private List<Orders> order;
 }

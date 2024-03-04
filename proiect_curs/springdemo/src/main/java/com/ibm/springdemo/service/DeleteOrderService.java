@@ -1,5 +1,5 @@
 package com.ibm.springdemo.service;
-import com.ibm.springdemo.domain.Order;
+import com.ibm.springdemo.domain.Orders;
 import com.ibm.springdemo.infra.OrderRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -13,7 +13,7 @@ public class DeleteOrderService {
     private ConsultOrderService consultOrderService;
 
     public void deleteBookById(String id){
-        Order order = consultOrderService.consult(id);
+        Orders order = consultOrderService.consult(id);
         repository.deleteOrder(order);
     }
 }

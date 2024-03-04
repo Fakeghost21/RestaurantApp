@@ -1,7 +1,7 @@
 package com.ibm.springdemo;
 
 import com.ibm.springdemo.domain.Item;
-import com.ibm.springdemo.domain.Order;
+import com.ibm.springdemo.domain.Orders;
 import com.ibm.springdemo.domain.User;
 import com.ibm.springdemo.dto.OrderDto;
 import com.ibm.springdemo.exposition.OrderMapperService;
@@ -59,7 +59,7 @@ public class OrderMapperServiceTest {
 
     @Test
     void shouldMapToDomain(){
-        Order order = sut.mapToDomainForCreate(dto);
+        Orders order = sut.mapToDomainForCreate(dto);
 
         assertNotEquals("id",order.getId());
         //assertTrue(order.getItemsID().stream().anyMatch(e -> e.getId().equals("id_chicken")));

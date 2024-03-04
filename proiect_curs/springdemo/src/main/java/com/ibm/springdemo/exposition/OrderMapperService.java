@@ -1,7 +1,7 @@
 package com.ibm.springdemo.exposition;
 
 import com.ibm.springdemo.domain.Item;
-import com.ibm.springdemo.domain.Order;
+import com.ibm.springdemo.domain.Orders;
 import com.ibm.springdemo.dto.OrderDto;
 import com.ibm.springdemo.service.ConsultItemService;
 import com.ibm.springdemo.service.ConsultOrderService;
@@ -24,25 +24,25 @@ public class OrderMapperService {
     @Autowired
     private ConsultItemService itemService;
 
-    public Order mapToDomainForCreate(OrderDto dto) {
+    public Orders mapToDomainForCreate(OrderDto dto) {
 
-        Order order = mapToDomain(dto);
+        Orders order = mapToDomain(dto);
         order.setId(UUID.randomUUID().toString());
         return order;
 
     }
 
-    public Order mapToDomainForUpdate(OrderDto dto, String orderId) {
+    public Orders mapToDomainForUpdate(OrderDto dto, String orderId) {
 
-        Order order = mapToDomain(dto);
+        Orders order = mapToDomain(dto);
         order.setId(orderId);
         return order;
 
     }
 
-    private Order mapToDomain(OrderDto dto) {
+    private Orders mapToDomain(OrderDto dto) {
 
-        return Order.builder()
+        return Orders.builder()
                 .id(dto.id)
                 .time(dto.time)
                 .status(dto.status)
@@ -51,7 +51,7 @@ public class OrderMapperService {
 
     }
 
-    public OrderDto mapFromDomain(Order order) {
+    public OrderDto mapFromDomain(Orders order) {
         return OrderDto.builder()
                 .id(order.getId())
                 .time(order.getTime())

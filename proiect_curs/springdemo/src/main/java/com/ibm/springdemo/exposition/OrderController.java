@@ -1,7 +1,6 @@
 package com.ibm.springdemo.exposition;
 
-
-import com.ibm.springdemo.domain.Order;
+import com.ibm.springdemo.domain.Orders;
 import com.ibm.springdemo.dto.OrderDto;
 import com.ibm.springdemo.service.ConsultOrderService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,8 +22,9 @@ public class OrderController {
     private OrderMapperService orderMapperService;
 
     @GetMapping
-    public ResponseEntity<List<OrderDto>> readAuthors() {
-        List<Order> orders = consultOrderService.consultAll();
+    public ResponseEntity<List<OrderDto>> getAllOrders() {
+        System.out.println("called \n\n\n\n\n");
+        List<Orders> orders = consultOrderService.consultAll();
         List<OrderDto> dtos = orders.stream().map(order -> orderMapperService.mapFromDomain(order)).toList();
         return ResponseEntity.ok(dtos);
     }

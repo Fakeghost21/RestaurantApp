@@ -1,6 +1,6 @@
 package com.ibm.springdemo.infra;
 
-import com.ibm.springdemo.domain.Order;
+import com.ibm.springdemo.domain.Orders;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -13,20 +13,20 @@ public class OrderRepository {
     @Autowired
     private OrderSdj orderSdj;
 
-    public Optional<Order> findById(String orderId) {
+    public Optional<Orders> findById(String orderId) {
         return orderSdj.findById(orderId);
     }
 
-    public List<Order> findAll(){
+    public List<Orders> findAll(){
         return orderSdj.findAll();
     }
 
-    public void createOrUpdateOrder(Order order)
+    public void createOrUpdateOrder(Orders order)
     {
         orderSdj.save(order);
     }
 
-    public void deleteOrder(Order order) {
+    public void deleteOrder(Orders order) {
         orderSdj.delete(order);
     }
 }

@@ -1,6 +1,6 @@
 package com.ibm.springdemo.service;
 
-import com.ibm.springdemo.domain.Order;
+import com.ibm.springdemo.domain.Orders;
 import com.ibm.springdemo.domain.UnknownObjectException;
 import com.ibm.springdemo.infra.OrderRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,13 +15,11 @@ public class ConsultOrderService {
     @Autowired
     private OrderRepository repo;
 
-    public Order consult(String orderId) {
-
+    public Orders consult(String orderId) {
         return repo.findById(orderId).orElseThrow(UnknownObjectException::new);
     }
 
-    public List<Order> consultAll() {
-
+    public List<Orders> consultAll() {
         return repo.findAll();
     }
 }
