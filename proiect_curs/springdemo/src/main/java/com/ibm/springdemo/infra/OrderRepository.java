@@ -1,7 +1,7 @@
 package com.ibm.springdemo.infra;
 
 import com.ibm.springdemo.domain.Orders;
-import com.ibm.springdemo.domain.User;
+import com.ibm.springdemo.domain.Users;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -19,8 +19,8 @@ public class OrderRepository {
     }
 
 
-    public List<Orders> findByUser(User user){
-        return orderSdj.findByUser(user);
+    public List<Orders> findByUser(Users users){
+        return orderSdj.findByUsers(users);
     }
 
     public void createOrUpdateOrder(Orders order)

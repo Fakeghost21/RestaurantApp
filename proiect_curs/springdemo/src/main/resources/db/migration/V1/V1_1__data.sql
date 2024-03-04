@@ -1,5 +1,5 @@
 -- Inserting data into the USER table
-INSERT INTO "USER" (USER_ID, FIRST_NAME, LAST_NAME, PHONE_NUMBER, EMAIL)
+INSERT INTO "USERS" (USER_ID, FIRST_NAME, LAST_NAME, PHONE_NUMBER, EMAIL)
 VALUES ('1', 'John', 'Doe', '1234567890', 'john.doe@example.com'),
        ('2', 'Alice', 'Smith', '9876543210', 'alice.smith@example.com'),
        ('3', 'Bob', 'Johnson', '5555555555', 'bob.johnson@example.com');

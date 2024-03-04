@@ -2,12 +2,12 @@ package com.ibm.springdemo;
 
 import com.ibm.springdemo.domain.Item;
 import com.ibm.springdemo.domain.Orders;
-import com.ibm.springdemo.domain.User;
+import com.ibm.springdemo.domain.Users;
 import com.ibm.springdemo.dto.OrderDto;
 import com.ibm.springdemo.exposition.OrderMapperService;
 import com.ibm.springdemo.infra.Constants;
 import com.ibm.springdemo.service.ConsultItemService;
-import com.ibm.springdemo.service.ConsultUserService;
+import com.ibm.springdemo.service.ConsultUsersService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,7 +27,7 @@ public class OrderMapperServiceTest {
     OrderMapperService sut;
 
     @MockBean
-    ConsultUserService consultUserService;
+    ConsultUsersService consultUserService;
 
     @MockBean
     ConsultItemService consultItemService;
@@ -36,7 +36,7 @@ public class OrderMapperServiceTest {
 
     @BeforeEach
     void init(){
-        when(consultUserService.consult(any())).thenReturn(User.builder()
+        when(consultUserService.consult(any())).thenReturn(Users.builder()
                 .id("id_user")
                 .firstName("Mock")
                 .lastName("User")
@@ -63,7 +63,7 @@ public class OrderMapperServiceTest {
 
         assertNotEquals("id",order.getId());
         //assertTrue(order.getItemsID().stream().anyMatch(e -> e.getId().equals("id_chicken")));
-        assertEquals("id_user",order.getUser().getId());
+        assertEquals("id_user",order.getUsers().getId());
 
     }
 }

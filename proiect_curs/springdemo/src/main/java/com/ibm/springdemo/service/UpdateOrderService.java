@@ -9,13 +9,14 @@ public class UpdateOrderService {
 
     @Autowired
     private OrderRepository orderRepository;
+
     @Autowired
     private ConsultOrderService consultOrderService;
 
     public void updateOrder(Orders newOrderData) {
         Orders persistedOrder = consultOrderService.consult(newOrderData.getId());
         persistedOrder.setTime(newOrderData.getTime());
-        persistedOrder.setUser(newOrderData.getUser());
+        persistedOrder.setUsers(newOrderData.getUsers());
         persistedOrder.setStatus(newOrderData.getStatus());
         orderRepository.createOrUpdateOrder(persistedOrder);
     }

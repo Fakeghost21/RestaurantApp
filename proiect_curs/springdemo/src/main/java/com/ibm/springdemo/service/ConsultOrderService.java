@@ -1,11 +1,10 @@
 package com.ibm.springdemo.service;
 
-import com.ibm.springdemo.domain.Item;
 import com.ibm.springdemo.domain.Orders;
 import com.ibm.springdemo.domain.UnknownObjectException;
 import com.ibm.springdemo.infra.ItemRepository;
 import com.ibm.springdemo.infra.OrderRepository;
-import com.ibm.springdemo.infra.UserRepository;
+import com.ibm.springdemo.infra.UsersRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -22,7 +21,7 @@ public class ConsultOrderService {
     private ItemRepository itemRepository;
 
     @Autowired
-    private UserRepository userRepository;
+    private UsersRepository userRepository;
 
     public Orders consult(String orderId) {
         return orderRepository.findById(orderId).orElseThrow(UnknownObjectException::new);
