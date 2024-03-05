@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "ORDER")
+@Table(name = "ORDERS")
 @Builder
 @Getter
 @Setter
@@ -26,8 +26,8 @@ public class Order {
     private String status;
 
     @ManyToMany
-    @JoinTable(name = "ORDER_ITEMS", joinColumns = @JoinColumn(name = "ORDER_ID"), inverseJoinColumns = @JoinColumn(name = "ITEM_ID"))
-    private List<Item> itemsID;
+    @JoinTable(name = "ORDER_ITEM", joinColumns = @JoinColumn(name = "ORDER_ID"), inverseJoinColumns = @JoinColumn(name = "ITEM_ID"))
+    private List<Item> item;
 
     @ManyToOne
     @JoinColumn(name = "USER_ID")

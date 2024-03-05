@@ -12,7 +12,7 @@ public class DeleteOrderService {
     @Autowired
     private ConsultOrderService consultOrderService;
 
-    public void deleteBookById(String id){
+    public void deleteBookById(String id) throws Exception {
         Order order = consultOrderService.consult(id);
         repository.deleteOrder(order);
     }

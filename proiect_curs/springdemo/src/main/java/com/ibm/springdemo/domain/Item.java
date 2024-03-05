@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 import java.util.List;
 
 @Entity
-@Table(name = "Item")
+@Table(name = "ITEM")
 @Builder
 @Getter
 @NoArgsConstructor
@@ -30,10 +30,10 @@ public class Item {
     private Double price;
 
     @ManyToMany
-    @JoinTable(name = "INGREDIENT_ITEM", joinColumns = @JoinColumn(name = "ITEM_ID"), inverseJoinColumns = @JoinColumn(name = "INGREDIENT_ID"))
-    private List<Ingredient> ingredients;
+    @JoinTable(name = "ORDER_ITEM", joinColumns = @JoinColumn(name = "ITEM_ID"), inverseJoinColumns = @JoinColumn(name = "ORDER_ID"))
+    private List<Order> item;
 
     @ManyToMany
-    @JoinTable(name = "ORDER_ITEMS", joinColumns = @JoinColumn(name = "ITEM_ID"), inverseJoinColumns = @JoinColumn(name = "ORDER_ID"))
-    private List<Order> order;
+    @JoinTable(name = "INGREDIENT_ITEM", joinColumns = @JoinColumn(name = "ITEM_ID"), inverseJoinColumns = @JoinColumn(name = "INGREDIENT_ID"))
+    private List<Ingredient> ingredients;
 }

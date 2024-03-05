@@ -24,6 +24,9 @@ public class OrderMapperService {
     @Autowired
     private ConsultItemService itemService;
 
+    @Autowired
+    private ConsultOrderService orderService;
+
     public Order mapToDomainForCreate(OrderDto dto) {
 
         Order order = mapToDomain(dto);
@@ -43,9 +46,9 @@ public class OrderMapperService {
     private Order mapToDomain(OrderDto dto) {
 
         return Order.builder()
-                .id(dto.id)
                 .time(dto.time)
                 .status(dto.status)
+                .item(dto.itemsID.stream().map(e -> itemService.consult(e)).toList())
                 .user(userService.consult(dto.userId))
                 .build();
 
@@ -56,6 +59,8 @@ public class OrderMapperService {
                 .id(order.getId())
                 .time(order.getTime())
                 .status(order.getStatus())
+                .price(orderService.getPrice(order.getId()))
+                .itemsID(order.getItem().stream().map(e -> e.getId()).collect(Collectors.toList()))
                 .userId(order.getUser().getId())
                 .build();
     }
