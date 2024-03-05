@@ -8,11 +8,14 @@ import com.ibm.springdemo.service.CreateItemService;
 import com.ibm.springdemo.service.DeleteItemService;
 import com.ibm.springdemo.service.UpdateItemService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/item")
@@ -42,9 +45,12 @@ public class ItemController {
     }
 
     @GetMapping("/all")
-    public ResponseEntity<List<ItemDto>> getAllItems() {
-        List<Item> item = consultItemService.consultAll();
-        List<ItemDto> dtos = item.stream().map(order -> itemMapperService.mapFromDomain(order)).toList();
+    public ResponseEntity<List<ItemDto>> getAllItems(@RequestParam(defaultValue = "0") int page,
+                                                     @RequestParam(defaultValue = "10") int size) {
+        Page<Item> itemPage = consultItemService.consultAll(page, size);
+        List<ItemDto> dtos = itemPage.getContent().stream()
+                .map(itemMapperService::mapFromDomain)
+                .collect(Collectors.toList());
         return ResponseEntity.ok(dtos);
     }
 
@@ -67,5 +73,4 @@ public class ItemController {
         deleteItemService.delete(item);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
-
 }

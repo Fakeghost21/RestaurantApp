@@ -2,6 +2,8 @@ package com.ibm.springdemo.infra;
 
 import com.ibm.springdemo.domain.Item;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -21,8 +23,8 @@ public class ItemRepository {
         itemSdj.save(item);
     }
 
-    public List<Item> findAll() {
-        return itemSdj.findAll();
+    public Page<Item> findAll(Pageable pageable) {
+        return itemSdj.findAll(pageable);
     }
 
     public void deleteItem(Item item){

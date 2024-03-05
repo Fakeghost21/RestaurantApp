@@ -1,4 +1,4 @@
-package com.ibm.springdemo;
+package com.ibm.springdemo.exposition;
 
 import com.ibm.springdemo.domain.Item;
 import com.ibm.springdemo.domain.Orders;
