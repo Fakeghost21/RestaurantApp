@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+
 @Service
 public class ConsultOrderService {
 
@@ -28,21 +29,14 @@ public class ConsultOrderService {
         return orderRepository.findById(orderId).orElseThrow(UnknownObjectException::new);
     }
 
-    public List<Orders> consultAll() {
+    public List<Orders> consultAll(){
         return orderRepository.findAll();
     }
 
-    public double calculateOrderPrice(String orderId) {
-        if(orderRepository.findById(orderId).isEmpty())
-            return 0;
+    public Double getPrice(String orderId) {
 
-        Orders orders = orderRepository.findById(orderId).get();
-        double totalPrice = 0.0;
-        for (Item item : orders.getItemsID()) {
-            if (item != null) {
-                totalPrice += item.getPrice();
-            }
-        }
-        return totalPrice;
+        return orderRepository.getOrderPrice(orderId);
     }
+
+
 }

@@ -32,7 +32,11 @@ public class OrderMapperServiceTest {
     @MockBean
     ConsultItemService consultItemService;
 
+//    @MockBean
+//    ConsultOrderService consultOrderService;
+
     private OrderDto dto;
+    private Orders order;
 
     @BeforeEach
     void init(){
@@ -46,7 +50,15 @@ public class OrderMapperServiceTest {
                 .name("Chicken")
                 .description("Roasted")
                 .id("id_chicken")
+                .price(12.99)
                 .build());
+
+//        when(consultOrderService.consult(any())).thenReturn(Order.builder()
+//                .id("order_id")
+//                .status("Pending")
+//                .item(List.of(consultItemService.consult("id_chicken")))
+//                .user(consultUserService.consult("id_user"))
+//                .build());
 
         dto = OrderDto.builder()
                 .id("id")
@@ -66,4 +78,13 @@ public class OrderMapperServiceTest {
         assertEquals("id_user",order.getUsers().getId());
 
     }
+
+//    @Test
+//    void shouldMapFromDomain(){
+//        OrderDto orderDto = sut.mapFromDomain(consultOrderService.consult("order_id"));
+//
+//        assertEquals("order_id",orderDto.id);
+//        assertTrue(orderDto.itemsID.stream().anyMatch(e -> e.equals("id_chicken")));
+//        assertEquals("id_user",orderDto.userId);
+//    }
 }

@@ -8,14 +8,15 @@ import com.ibm.springdemo.service.ConsultUsersService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 public class OrderMapperService {
 
     @Autowired
-    private ConsultUsersService userService;
-
+    private ConsultUserService userService;
     @Autowired
     private ConsultOrderService publisherService;
 
@@ -27,6 +28,7 @@ public class OrderMapperService {
         Orders order = mapToDomain(dto);
         order.setId(UUID.randomUUID().toString());
         return order;
+
     }
 
     public Orders mapToDomainForUpdate(OrderDto dto, String orderId) {
@@ -38,10 +40,12 @@ public class OrderMapperService {
     }
 
     private Orders mapToDomain(OrderDto dto) {
+
         return Orders.builder()
                 .id(dto.id)
                 .time(dto.time)
                 .status(dto.status)
+                .itemsID(dto.itemsID.stream().map(e -> itemService.consult(e)).toList())
                 .users(userService.consult(dto.userId))
                 .build();
 
@@ -52,7 +56,9 @@ public class OrderMapperService {
                 .id(order.getId())
                 .time(order.getTime())
                 .status(order.getStatus())
-                .userId(order.getUsers().getId())
+                .price(orderService.getPrice(order.getId()))
+                .itemsID(order.getItem().stream().map(e -> e.getId()).collect(Collectors.toList()))
+                .userId(order.getUser().getId())
                 .build();
     }
 }

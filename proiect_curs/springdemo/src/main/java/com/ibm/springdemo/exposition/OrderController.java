@@ -3,6 +3,8 @@ package com.ibm.springdemo.exposition;
 import com.ibm.springdemo.domain.Orders;
 import com.ibm.springdemo.dto.OrderDto;
 import com.ibm.springdemo.service.ConsultOrderService;
+import com.ibm.springdemo.service.CreateOrderService;
+import com.ibm.springdemo.service.DeleteOrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,22 +17,43 @@ import java.util.List;
 public class OrderController {
 
     @Autowired
-    private ConsultOrderService consultOrderService;
+    private ConsultOrderService orderService;
 
     @Autowired
-    private OrderMapperService orderMapperService;
+    private OrderMapperService mapperService;
 
-    @GetMapping("/all")
-    public ResponseEntity<List<OrderDto>> getAllOrders() {
-        List<Orders> orders = consultOrderService.consultAll();
-        List<OrderDto> dtos = orders.stream().map(order -> orderMapperService.mapFromDomain(order)).toList();
-        return ResponseEntity.ok(dtos);
+    @Autowired
+    private CreateOrderService createOrderService;
+
+    @Autowired
+    private DeleteOrderService deleteOrderService;
+
+    @GetMapping
+    public List<OrderDto> readOrders(){
+        return orderService.consultAll().stream()
+                .map(e ->mapperService.mapFromDomain(e)).toList();
+    }
+
+    @PostMapping
+    public ResponseEntity<Void> createBook(@RequestBody OrderDto dto) {
+        Orders order = mapperService.mapToDomainForCreate(dto);
+        createOrderService.createOrder(order);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @GetMapping("/price")
     public ResponseEntity<Double> getOrderPrice(@RequestParam String orderId) {
-        double totalPrice = consultOrderService.calculateOrderPrice(orderId);
+        double totalPrice = orderService.getOrderPrice(orderId);
         return new ResponseEntity<>(totalPrice, HttpStatus.OK);
     }
 
+    @DeleteMapping("/{orderId}")
+    public ResponseEntity<Void> deleteOrder(@PathVariable String orderId) {
+        try {
+            deleteOrderService.deleteBookById(orderId);
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+    }
 }

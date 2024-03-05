@@ -12,8 +12,8 @@ public class ConsultUsersService {
     @Autowired
     private UsersRepository repo;
 
-    public Users consult(String publisherId) {
+    public Users consult(String user) {
 
-        return repo.findById(publisherId).orElseThrow(UnknownObjectException::new);
+        return repo.findById(user).orElseThrow(UnknownObjectException::new);
     }
 }
