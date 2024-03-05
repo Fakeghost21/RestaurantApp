@@ -16,9 +16,9 @@ import java.util.stream.Collectors;
 public class OrderMapperService {
 
     @Autowired
-    private ConsultUserService userService;
+    private ConsultUsersService userService;
     @Autowired
-    private ConsultOrderService publisherService;
+    private ConsultOrderService orderService;
 
     @Autowired
     private ConsultItemService itemService;
@@ -57,8 +57,8 @@ public class OrderMapperService {
                 .time(order.getTime())
                 .status(order.getStatus())
                 .price(orderService.getPrice(order.getId()))
-                .itemsID(order.getItem().stream().map(e -> e.getId()).collect(Collectors.toList()))
-                .userId(order.getUser().getId())
+                .itemsID(order.getItemsID().stream().map(e -> e.getId()).collect(Collectors.toList()))
+                .userId(order.getUsers().getId())
                 .build();
     }
 }

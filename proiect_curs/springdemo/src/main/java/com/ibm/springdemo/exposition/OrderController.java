@@ -43,7 +43,7 @@ public class OrderController {
 
     @GetMapping("/price")
     public ResponseEntity<Double> getOrderPrice(@RequestParam String orderId) {
-        double totalPrice = orderService.getOrderPrice(orderId);
+        double totalPrice = orderService.getPrice(orderId);
         return new ResponseEntity<>(totalPrice, HttpStatus.OK);
     }
 
