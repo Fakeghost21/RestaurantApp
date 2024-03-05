@@ -1,7 +1,6 @@
 package com.ibm.springdemo.infra;
 
 import com.ibm.springdemo.domain.Orders;
-import com.ibm.springdemo.domain.Users;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -9,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public class OrderRepository {
+public class  OrderRepository {
 
     @Autowired
     private OrderSdj orderSdj;

@@ -6,14 +6,19 @@ import com.ibm.springdemo.infra.ItemRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ConsultItemService {
 
     @Autowired
-    private ItemRepository repo;
+    private ItemRepository itemRepository;
 
     public Item consult(String itemId) {
+        return itemRepository.findById(itemId).orElseThrow(UnknownObjectException::new);
+    }
 
-        return repo.findById(itemId).orElseThrow(UnknownObjectException::new);
+    public List<Item> consultAll() {
+        return itemRepository.findAll();
     }
 }

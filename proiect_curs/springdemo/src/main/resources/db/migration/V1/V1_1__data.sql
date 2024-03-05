@@ -6,9 +6,9 @@ VALUES ('1', 'John', 'Doe', '1234567890', 'john.doe@example.com'),
 
 -- Inserting data into the ORDERS table
 INSERT INTO ORDERS (ORDER_ID, TIME, STATUS, USER_ID, MENU_ITEMS)
-VALUES ('1001', CURRENT_TIMESTAMP, 'Pending', '1', 'Pizza, Salad'),
-       ('1002', '2024-03-03 10:30:00', 'Completed', '2', 'Burger, Fries'),
-       ('1003', '2024-03-03 12:00:00', 'Pending', '3', 'Steak, Salad');
+VALUES ('1001', CURRENT_TIMESTAMP, 'IN_PROGRESS', '1', 'Pizza, Salad'),
+       ('1002', '2024-03-03 10:30:00', 'DELIVERED', '2', 'Burger, Fries'),
+       ('1003', '2024-03-03 12:00:00', 'IN_DELIVERY', '3', 'Steak, Salad');
 
 -- Inserting data into the ITEM table
 INSERT INTO ITEM (ITEM_ID, ITEM_NAME, ITEM_DESCRIPTION, ITEM_PRICE)

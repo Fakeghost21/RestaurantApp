@@ -15,7 +15,7 @@ public class OrderMapperService {
 
     @Autowired
     private ConsultUsersService userService;
-    
+
     @Autowired
     private ConsultOrderService publisherService;
 
@@ -27,7 +27,6 @@ public class OrderMapperService {
         Orders order = mapToDomain(dto);
         order.setId(UUID.randomUUID().toString());
         return order;
-
     }
 
     public Orders mapToDomainForUpdate(OrderDto dto, String orderId) {
@@ -39,7 +38,6 @@ public class OrderMapperService {
     }
 
     private Orders mapToDomain(OrderDto dto) {
-
         return Orders.builder()
                 .id(dto.id)
                 .time(dto.time)
