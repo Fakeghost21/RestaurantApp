@@ -1,4 +1,4 @@
 package com.ibm.springdemo.exposition;
 
-public class ItemMapperServideTest {
+public class ItemMapperServiceTest {
 }

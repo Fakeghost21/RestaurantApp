@@ -4,6 +4,7 @@ import com.ibm.springdemo.domain.Ingredient;
 import com.ibm.springdemo.domain.Item;
 import com.ibm.springdemo.infra.IngredientSdj;
 import com.ibm.springdemo.infra.ItemSdj;
+import com.ibm.springdemo.infra.OrderSdj;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -53,9 +54,9 @@ public class CreateItemServiceTest {
                 .ingredients(List.of(ingredient))
                 .build();
 
-//        createItemService.create(item);
-//        Optional<Item> insertedItem = itemSdj.findById("id");
-//        assertTrue(insertedItem.isPresent());
-//        assertEquals("id", insertedItem.get().getId());
+        createItemService.create(item);
+        Optional<Item> insertedItem = itemSdj.findById("id");
+        assertTrue(insertedItem.isPresent());
+        assertEquals("id", insertedItem.get().getId());
     }
 }
