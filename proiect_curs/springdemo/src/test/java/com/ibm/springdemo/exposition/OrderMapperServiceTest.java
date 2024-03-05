@@ -7,6 +7,7 @@ import com.ibm.springdemo.dto.OrderDto;
 import com.ibm.springdemo.exposition.OrderMapperService;
 import com.ibm.springdemo.infra.Constants;
 import com.ibm.springdemo.service.ConsultItemService;
+import com.ibm.springdemo.service.ConsultOrderService;
 import com.ibm.springdemo.service.ConsultUsersService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -19,6 +20,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.when;
 
 @SpringBootTest
@@ -32,8 +34,8 @@ public class OrderMapperServiceTest {
     @MockBean
     ConsultItemService consultItemService;
 
-//    @MockBean
-//    ConsultOrderService consultOrderService;
+    @MockBean
+    ConsultOrderService consultOrderService;
 
     private OrderDto dto;
     private Orders order;
@@ -53,17 +55,23 @@ public class OrderMapperServiceTest {
                 .price(12.99)
                 .build());
 
-//        when(consultOrderService.consult(any())).thenReturn(Order.builder()
+//        when(consultOrderService).consult(any()).thenReturn(Orders.builder()
 //                .id("order_id")
 //                .status("Pending")
-//                .item(List.of(consultItemService.consult("id_chicken")))
-//                .user(consultUserService.consult("id_user"))
+//                .itemsID(List.of(consultItemService.consult("id_chicken")))
+//                .users(consultUserService.consult("id_user"))
 //                .build());
+        doReturn(Orders.builder()
+                .id("order_id")
+                .status("Pending")
+                .itemsID(List.of(consultItemService.consult("id_chicken")))
+                .users(consultUserService.consult("id_user"))
+                .build()).when(consultOrderService).consult(any());
 
         dto = OrderDto.builder()
                 .id("id")
                 .time(LocalDateTime.now())
-                .status(Constants.DELIVERED)
+                .status(Constants.DELIVERED.getStatus())
                 .userId("id_user")
                 .itemsID(List.of("id_chicken"))
                 .build();
@@ -79,12 +87,12 @@ public class OrderMapperServiceTest {
 
     }
 
-//    @Test
-//    void shouldMapFromDomain(){
-//        OrderDto orderDto = sut.mapFromDomain(consultOrderService.consult("order_id"));
-//
-//        assertEquals("order_id",orderDto.id);
-//        assertTrue(orderDto.itemsID.stream().anyMatch(e -> e.equals("id_chicken")));
-//        assertEquals("id_user",orderDto.userId);
-//    }
+    @Test
+    void shouldMapFromDomain(){
+        OrderDto orderDto = sut.mapFromDomain(consultOrderService.consult("order_id"));
+
+        assertEquals("order_id",orderDto.id);
+        assertTrue(orderDto.itemsID.stream().anyMatch(e -> e.equals("id_chicken")));
+        assertEquals("id_user",orderDto.userId);
+    }
 }
