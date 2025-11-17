@@ -1,10 +1,7 @@
 package com.ibm.springdemo.domain;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.List;
 
@@ -12,6 +9,7 @@ import java.util.List;
 @Table(name = "ITEM")
 @Builder
 @Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class Item {
@@ -30,10 +28,10 @@ public class Item {
     private Double price;
 
     @ManyToMany
-    @JoinTable(name = "ORDER_ITEM", joinColumns = @JoinColumn(name = "ITEM_ID"), inverseJoinColumns = @JoinColumn(name = "ORDER_ID"))
-    private List<Order> item;
-
-    @ManyToMany
     @JoinTable(name = "INGREDIENT_ITEM", joinColumns = @JoinColumn(name = "ITEM_ID"), inverseJoinColumns = @JoinColumn(name = "INGREDIENT_ID"))
     private List<Ingredient> ingredients;
+
+    @ManyToMany
+    @JoinTable(name = "ORDER_ITEM", joinColumns = @JoinColumn(name = "ITEM_ID"), inverseJoinColumns = @JoinColumn(name = "ORDER_ID"))
+    private List<Orders> order;
 }

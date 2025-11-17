@@ -1,17 +1,20 @@
 package com.ibm.springdemo.infra;
 
-import com.ibm.springdemo.domain.User;
+import com.ibm.springdemo.domain.Users;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
 @Repository
-public class UserRepository {
+public class UsersRepository {
 
     @Autowired
-    private UserSdj userSdj;
-    public Optional<User> findById(String userId) {
-        return userSdj.findById(userId);
+    private UsersSdj usersSdj;
+
+    public Optional<Users> findById(String userId) {
+        return usersSdj.findById(userId);
     }
+
+
 }

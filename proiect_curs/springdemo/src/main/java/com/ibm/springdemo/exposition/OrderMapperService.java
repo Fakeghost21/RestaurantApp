@@ -1,11 +1,10 @@
 package com.ibm.springdemo.exposition;
 
-import com.ibm.springdemo.domain.Item;
-import com.ibm.springdemo.domain.Order;
+import com.ibm.springdemo.domain.Orders;
 import com.ibm.springdemo.dto.OrderDto;
 import com.ibm.springdemo.service.ConsultItemService;
 import com.ibm.springdemo.service.ConsultOrderService;
-import com.ibm.springdemo.service.ConsultUserService;
+import com.ibm.springdemo.service.ConsultUsersService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -17,51 +16,49 @@ import java.util.stream.Collectors;
 public class OrderMapperService {
 
     @Autowired
-    private ConsultUserService userService;
+    private ConsultUsersService userService;
     @Autowired
-    private ConsultOrderService publisherService;
+    private ConsultOrderService orderService;
 
     @Autowired
     private ConsultItemService itemService;
 
-    @Autowired
-    private ConsultOrderService orderService;
+    public Orders mapToDomainForCreate(OrderDto dto) {
 
-    public Order mapToDomainForCreate(OrderDto dto) {
-
-        Order order = mapToDomain(dto);
+        Orders order = mapToDomain(dto);
         order.setId(UUID.randomUUID().toString());
         return order;
 
     }
 
-    public Order mapToDomainForUpdate(OrderDto dto, String orderId) {
+    public Orders mapToDomainForUpdate(OrderDto dto, String orderId) {
 
-        Order order = mapToDomain(dto);
+        Orders order = mapToDomain(dto);
         order.setId(orderId);
         return order;
 
     }
 
-    private Order mapToDomain(OrderDto dto) {
+    private Orders mapToDomain(OrderDto dto) {
 
-        return Order.builder()
+        return Orders.builder()
+                .id(dto.id)
                 .time(dto.time)
                 .status(dto.status)
-                .item(dto.itemsID.stream().map(e -> itemService.consult(e)).toList())
-                .user(userService.consult(dto.userId))
+                .itemsID(dto.itemsID.stream().map(e -> itemService.consult(e)).toList())
+                .users(userService.consult(dto.userId))
                 .build();
 
     }
 
-    public OrderDto mapFromDomain(Order order) {
+    public OrderDto mapFromDomain(Orders order) {
         return OrderDto.builder()
                 .id(order.getId())
                 .time(order.getTime())
                 .status(order.getStatus())
                 .price(orderService.getPrice(order.getId()))
-                .itemsID(order.getItem().stream().map(e -> e.getId()).collect(Collectors.toList()))
-                .userId(order.getUser().getId())
+                .itemsID(order.getItemsID().stream().map(e -> e.getId()).collect(Collectors.toList()))
+                .userId(order.getUsers().getId())
                 .build();
     }
 }

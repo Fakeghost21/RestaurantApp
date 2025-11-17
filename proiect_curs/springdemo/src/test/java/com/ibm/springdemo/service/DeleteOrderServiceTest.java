@@ -1,14 +1,10 @@
-package com.ibm.springdemo;
+package com.ibm.springdemo.service;
 
 import com.ibm.springdemo.domain.Item;
-import com.ibm.springdemo.domain.Order;
-import com.ibm.springdemo.domain.User;
-import com.ibm.springdemo.dto.OrderDto;
+import com.ibm.springdemo.domain.Orders;
+import com.ibm.springdemo.domain.Users;
 import com.ibm.springdemo.infra.Constants;
-import com.ibm.springdemo.service.ConsultItemService;
-import com.ibm.springdemo.service.ConsultOrderService;
-import com.ibm.springdemo.service.ConsultUserService;
-import com.ibm.springdemo.service.DeleteOrderService;
+import com.ibm.springdemo.infra.OrderRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,8 +14,9 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.when;
 
 @SpringBootTest
@@ -32,15 +29,18 @@ public class DeleteOrderServiceTest {
     private ConsultOrderService consultOrderService;
 
     @MockBean
-    private ConsultUserService consultUserService;
+    private ConsultUsersService consultUserService;
 
     @MockBean
     private ConsultItemService consultItemService;
 
+    @MockBean
+    private OrderRepository repository;
+
     @BeforeEach
     void init(){
 
-        when(consultUserService.consult(any())).thenReturn(User.builder()
+        when(consultUserService.consult(any())).thenReturn(Users.builder()
                 .id("id_user")
                 .firstName("Mock")
                 .lastName("User")
@@ -52,13 +52,22 @@ public class DeleteOrderServiceTest {
                 .id("id_chicken")
                 .build());
 
-        when(consultOrderService.consult(any())).thenReturn(Order.builder()
+//        when(consultOrderService.consult(any())).thenReturn(Orders.builder()
+//                .id("id_order")
+//                .time(LocalDateTime.parse("2024-03-03T12:00:00"))
+//                .status(Constants.DELIVERED.getStatus())
+//                .users(consultUserService.consult("id_user"))
+//                .itemsID(List.of(consultItemService.consult("id_chicken")))
+//                .build());
+
+        doReturn(Orders.builder()
                 .id("id_order")
                 .time(LocalDateTime.parse("2024-03-03T12:00:00"))
-                .status(Constants.DELIVERED)
-                .user(consultUserService.consult("id_user"))
-                .item(List.of(consultItemService.consult("id_chicken")))
-                .build());
+                .status(Constants.DELIVERED.getStatus())
+                .users(consultUserService.consult("id_user"))
+                .itemsID(List.of(consultItemService.consult("id_chicken")))
+                .build()).when(consultOrderService).consult(any());
+
     }
 
     @Test

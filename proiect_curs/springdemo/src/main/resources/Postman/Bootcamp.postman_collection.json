@@ -1,0 +1,216 @@
+{
+	"info": {
+		"_postman_id": "4b5f2a4d-04db-44f0-a0c6-dd0ef62b0ce0",
+		"name": "Bootcamp",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "33378782"
+	},
+	"item": [
+		{
+			"name": "http://localhost:8080/api/order/price?orderId=1002",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"orderId\": \"1001\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/order/price?orderId=1002",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"order",
+						"price"
+					],
+					"query": [
+						{
+							"key": "orderId",
+							"value": "1002"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/order/all",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "http://localhost:8080/api/order"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/item/all",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/item/all?page=1&size=1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"item",
+						"all"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "size",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/item/all",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "http://localhost:8080/api/item/all"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/item/101",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8080/api/item/101"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/item/create",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\":\"beef\",\r\n    \"description\":\"medium rare\",\r\n    \"price\":\"20.50\",\r\n    \"ingredientsID\":[\r\n        \"201\",\r\n        \"203\"\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8080/api/item/create"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/item/create Wrong Ingredients",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\":\"beef\",\r\n    \"description\":\"medium rare\",\r\n    \"price\":\"20.50\",\r\n    \"ingredientsID\":[\r\n        \"201\",\r\n        \"203\"\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8080/api/item/create"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/item?itemId=101",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/item?itemId=101",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"item"
+					],
+					"query": [
+						{
+							"key": "itemId",
+							"value": "101"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/item?itemId=101",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\": \"Pizza\",\r\n    \"description\": \"Cheese pizza with tomato sauce and salamy\",\r\n    \"price\": 10.99,\r\n    \"ingredientsID\": [\r\n        \"201\"\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/item?itemId=101",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"item"
+					],
+					"query": [
+						{
+							"key": "itemId",
+							"value": "101"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

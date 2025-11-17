@@ -13,7 +13,7 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Order {
+public class Orders {
 
     @Id
     @Column(name = "ORDER_ID")
@@ -27,10 +27,9 @@ public class Order {
 
     @ManyToMany
     @JoinTable(name = "ORDER_ITEM", joinColumns = @JoinColumn(name = "ORDER_ID"), inverseJoinColumns = @JoinColumn(name = "ITEM_ID"))
-    private List<Item> item;
+    private List<Item> itemsID;
 
     @ManyToOne
     @JoinColumn(name = "USER_ID")
-    private User user;
-
+    private Users users;
 }
